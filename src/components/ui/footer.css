@@ -1,0 +1,40 @@
+.app-footer {
+  width: 100vw;
+  margin-top: auto;
+  margin-left: calc(50% - 50vw);
+  border-top: 1px solid #e5e4de;
+  background: #fff;
+  color: #57534e;
+  font-family: "Public Sans", Arial, sans-serif;
+  text-align: left;
+}
+
+.app-footer__inner {
+  display: flex;
+  min-height: 52px;
+  max-width: 1440px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+
+.app-footer__name {
+  color: #1c1917;
+  font-weight: 600;
+}
+
+.app-footer__separator {
+  color: #a8a29e;
+}
+
+@media (max-width: 680px) {
+  .app-footer__inner {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
+}
