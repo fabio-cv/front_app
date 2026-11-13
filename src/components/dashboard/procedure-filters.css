@@ -1,0 +1,132 @@
+.procedure-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(150px, 0.65fr) minmax(160px, 0.68fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #e9e6e0;
+  border-radius: 12px;
+  background: #fffdfa;
+  font-family: "Geist Variable", Arial, sans-serif;
+}
+
+.procedure-filters__search,
+.procedure-filters__select-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 40px;
+  align-items: center;
+  border-radius: 7px;
+  background: #f5f4f1;
+  color: #292524;
+}
+
+.procedure-filters__search-icon {
+  position: absolute;
+  left: 12px;
+  flex: 0 0 auto;
+  color: #78716c;
+  pointer-events: none;
+}
+
+.procedure-filters__search input,
+.procedure-filters__select-wrap select {
+  width: 100%;
+  height: 100%;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  outline: none;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  font-size: 12px;
+}
+
+.procedure-filters__search input {
+  padding: 0 12px 0 36px;
+}
+
+.procedure-filters__search input::placeholder {
+  color: #78716c;
+  opacity: 1;
+}
+
+.procedure-filters__search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.procedure-filters__select-wrap select {
+  appearance: none;
+  padding: 0 34px 0 12px;
+  cursor: pointer;
+}
+
+.procedure-filters__chevron {
+  position: absolute;
+  right: 11px;
+  color: #78716c;
+  pointer-events: none;
+}
+
+.procedure-filters__search:focus-within,
+.procedure-filters__select-wrap:focus-within {
+  outline: 2px solid #0f6e6b;
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.procedure-filters__export {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #f5f4f1;
+  color: #292524;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.procedure-filters__export:hover {
+  border-color: #e5e4de;
+  background: #efeeeb;
+}
+
+.procedure-filters__export:focus-visible {
+  outline: 2px solid #0f6e6b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .procedure-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .procedure-filters__search {
+    grid-column: 1 / -1;
+  }
+
+  .procedure-filters__export {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .procedure-filters {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .procedure-filters__search {
+    grid-column: auto;
+  }
+}

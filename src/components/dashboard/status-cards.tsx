@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ProcedureFilters } from "./procedure-filters";
 import "./status-cards.css";
 
 type ProcedureSummary = {
@@ -100,6 +101,7 @@ export function ProcedureStatusCards() {
             </article>
           ))}
         </div>
+        <ProcedureFilters />
         {error && (
           <p className="procedure-status__message" role="alert">
             {error}
