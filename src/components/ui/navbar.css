@@ -1,0 +1,238 @@
+.app-navbar {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-bottom: 1px solid #e3e2df;
+  background: #fff;
+  color: #1b1c1a;
+  font-family: "Public Sans", Arial, sans-serif;
+  text-align: left;
+}
+
+.app-navbar__inner {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.app-navbar__brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-navbar__brand-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 4px;
+  background: #005452;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.app-navbar__brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.app-navbar__brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.app-navbar__brand-subtitle {
+  color: #3e4948;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.app-navbar__navigation {
+  display: flex;
+  min-width: 0;
+  height: 64px;
+  flex: 1 1 auto;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  margin-left: 8px;
+}
+
+.app-navbar__link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 4px;
+  border-bottom: 2px solid transparent;
+  color: #3e4948;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.app-navbar__link:hover,
+.app-navbar__link:focus-visible {
+  color: #005452;
+}
+
+.app-navbar__link:focus-visible,
+.app-navbar__profile:focus-visible,
+.app-navbar__brand:focus-visible {
+  outline: 2px solid #0f6e6b;
+  outline-offset: 2px;
+}
+
+.app-navbar__link--active {
+  border-bottom-color: #0f6e6b;
+  color: #1b1c1a;
+  font-weight: 600;
+}
+
+.app-navbar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-navbar__unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #e3e2df;
+  border-radius: 999px;
+  background: #efeeeb;
+  color: #625e59;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.app-navbar__unit-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0f6e6b;
+}
+
+.app-navbar__divider {
+  width: 1px;
+  height: 24px;
+  background: #e3e2df;
+}
+
+.app-navbar__profile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #005452;
+  color: #fff;
+  cursor: pointer;
+}
+
+.app-navbar__profile:hover {
+  background: #0f6e6b;
+}
+
+@media (max-width: 900px) {
+  .app-navbar__inner {
+    gap: 16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .app-navbar__navigation {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .app-navbar__navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-navbar__actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-navbar__inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-top: 10px;
+  }
+
+  .app-navbar__brand {
+    min-height: 40px;
+    flex: 1 1 auto;
+  }
+
+  .app-navbar__navigation {
+    order: 3;
+    width: 100%;
+    height: 44px;
+    flex-basis: 100%;
+    gap: 18px;
+  }
+
+  .app-navbar__link {
+    font-size: 13px;
+  }
+
+  .app-navbar__unit {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .app-navbar__divider {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-navbar__brand-subtitle {
+    font-size: 9px;
+  }
+
+  .app-navbar__unit {
+    max-width: 36px;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .app-navbar__unit-indicator {
+    flex: 0 0 auto;
+  }
+}
