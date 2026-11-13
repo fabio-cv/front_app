@@ -1,0 +1,124 @@
+.procedure-status-page {
+  width: 100vw;
+  flex: 1 0 auto;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+  background: #faf9f6;
+  text-align: left;
+}
+
+.procedure-status {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.procedure-status__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.procedure-status-card {
+  display: flex;
+  min-width: 0;
+  min-height: 90px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5e4de;
+  border-radius: 4px;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: "Public Sans", Arial, sans-serif;
+}
+
+.procedure-status-card__metric {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.procedure-status-card__label {
+  margin: 0;
+  color: #625e59;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.procedure-status-card__count {
+  margin: 0;
+  color: #1b1c1a;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.procedure-status-card__count--warning {
+  color: #7d3600;
+}
+
+.procedure-status-card__count--primary {
+  color: #0f6e6b;
+}
+
+.procedure-status-card__badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.procedure-status-card__badge--neutral {
+  background: #efeeeb;
+  color: #625e59;
+}
+
+.procedure-status-card__badge--warning {
+  background: #ffdbca;
+  color: #763300;
+}
+
+.procedure-status-card__badge--primary {
+  background: #e9e8e5;
+  color: #0f6e6b;
+}
+
+.procedure-status-card__badge--dark {
+  background: #efeeeb;
+  color: #1b1c1a;
+}
+
+@media (max-width: 920px) {
+  .procedure-status__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .procedure-status {
+    padding: 20px 16px;
+  }
+
+  .procedure-status__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .procedure-status-card {
+    min-height: 84px;
+  }
+}
