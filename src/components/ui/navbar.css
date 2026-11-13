@@ -4,10 +4,10 @@
   top: 0;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  border-bottom: 1px solid #e3e2df;
-  background: #fff;
-  color: #1b1c1a;
-  font-family: "Public Sans", Arial, sans-serif;
+  border-bottom: 1px solid #e5e4de;
+  background: #fffdfa;
+  color: #1c1917;
+  font-family: "Geist Variable", Arial, sans-serif;
   text-align: left;
 }
 
@@ -61,7 +61,7 @@
 }
 
 .app-navbar__brand-subtitle {
-  color: #3e4948;
+  color: #57534e;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -87,8 +87,8 @@
   align-items: center;
   padding: 0 4px;
   border-bottom: 2px solid transparent;
-  color: #3e4948;
-  font-size: 14px;
+  color: #57534e;
+  font-size: 13px;
   line-height: 1;
   text-decoration: none;
   transition: color 150ms ease, border-color 150ms ease;
@@ -96,7 +96,7 @@
 
 .app-navbar__link:hover,
 .app-navbar__link:focus-visible {
-  color: #005452;
+  color: #0f6e6b;
 }
 
 .app-navbar__link:focus-visible,
@@ -108,7 +108,7 @@
 
 .app-navbar__link--active {
   border-bottom-color: #0f6e6b;
-  color: #1b1c1a;
+  color: #292524;
   font-weight: 600;
 }
 
@@ -124,10 +124,10 @@
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  border: 1px solid #e3e2df;
+  border: 1px solid #e5e4de;
   border-radius: 999px;
-  background: #efeeeb;
-  color: #625e59;
+  background: #f5f4f1;
+  color: #57534e;
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -143,7 +143,7 @@
 .app-navbar__divider {
   width: 1px;
   height: 24px;
-  background: #e3e2df;
+  background: #e5e4de;
 }
 
 .app-navbar__profile {

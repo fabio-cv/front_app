@@ -1,0 +1,36 @@
+algumas regras:
+
+- Tipografia limpa: Utilize no máximo uma ou duas famílias de fontes em todo o site, variando apenas o peso e o tamanho para diferenciar títulos e textos.
+- Design responsivo: Garanta que o site se adapte perfeitamente a telas de celulares e tablets, já que a maioria dos acessos vem do mobile.
+- Combine no máximo duas fontes: Escolha uma fonte com personalidade para os títulos e uma fonte extremamente limpa e legível (como Inter, Plus Jakarta Sans ou Open Sans) para os parágrafos.
+- Hierarquia clara: Crie uma diferença visível de tamanho e peso (negrito vs. regular) entre o título principal, os subtítulos e o texto corrido.
+- Regra 60-30-10: Use uma cor neutra dominante em 60% do site, uma cor secundária para blocos e textos em 30%, e uma cor vibrante de destaque (para botões e links) nos 10% restantes.
+- Cores de confiança
+- Fontes geométricas ou humanistas: Fontes sem serifa modernas como Inter, DM Sans, Manrope ou Work Sans funcionam muito bem para transmitir clareza e eficiência.
+- Títulos diretos e fortes: Use títulos curtos, em negrito e bem alinhados à esquerda, facilitando a leitura rápida por executivos e decisores.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

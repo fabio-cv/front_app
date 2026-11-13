@@ -3,9 +3,9 @@
   margin-top: auto;
   margin-left: calc(50% - 50vw);
   border-top: 1px solid #e5e4de;
-  background: #fff;
+  background: #faf9f6;
   color: #57534e;
-  font-family: "Public Sans", Arial, sans-serif;
+  font-family: "Geist Variable", Arial, sans-serif;
   text-align: left;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .app-footer__name {
-  color: #1c1917;
+  color: #44403c;
   font-weight: 600;
 }
 
