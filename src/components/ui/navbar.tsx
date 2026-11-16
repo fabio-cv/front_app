@@ -2,8 +2,8 @@ import "./navbar.css"
 
 const navigationItems = [
   { label: "Procedimentos", href: "#procedimentos", active: true },
-  { label: "Entidades", href: "#entidades" },
-  { label: "Relatórios", href: "#relatorios" },
+  // { label: "Entidades", href: "#entidades" },
+  // { label: "Relatórios", href: "#relatorios" },
 ]
 
 export function Navbar() {

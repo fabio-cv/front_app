@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ProcedureFilters } from "./procedure-filters";
+import { ProcedureTable } from "./table-concursos";
 import "./status-cards.css";
 
 type ProcedureSummary = {
@@ -39,6 +40,9 @@ const procedureStatuses: {
 export function ProcedureStatusCards() {
   const [summary, setSummary] = useState<ProcedureSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [type, setType] = useState("");
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -101,7 +105,8 @@ export function ProcedureStatusCards() {
             </article>
           ))}
         </div>
-        <ProcedureFilters />
+        <ProcedureFilters onSearchChange={setSearch} onTypeChange={setType} onStatusChange={setStatus} />
+        <ProcedureTable search={search} type={type} status={status} />
         {error && (
           <p className="procedure-status__message" role="alert">
             {error}
