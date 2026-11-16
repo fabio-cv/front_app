@@ -1,43 +1,50 @@
 .procedure-table {
-  margin-top: 16px;
+  margin-top: 18px;
   overflow: hidden;
-  border: 1px solid #e7e5e4;
-  border-radius: 8px;
+  border: 1px solid #dedbd5;
+  border-radius: 10px;
   background: #fff;
   color: #1c1917;
   font-family: "Geist Variable", Arial, sans-serif;
   text-align: left;
 }
 
-.procedure-table__scroll { overflow-x: auto; }
-.procedure-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.procedure-table__scroll { width: 100%; overflow-x: auto; }
+.procedure-table table { width: 100%; min-width: 820px; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.procedure-table th:nth-child(1), .procedure-table td:nth-child(1) { width: 14%; }
+.procedure-table th:nth-child(2), .procedure-table td:nth-child(2) { width: 30%; }
+.procedure-table th:nth-child(3), .procedure-table td:nth-child(3) { width: 18%; }
+.procedure-table th:nth-child(4), .procedure-table td:nth-child(4) { width: 14%; }
+.procedure-table th:nth-child(5), .procedure-table td:nth-child(5) { width: 14%; }
+.procedure-table th:nth-child(6), .procedure-table td:nth-child(6) { width: 10%; }
 .procedure-table th {
-  padding: 11px 16px;
-  background: #f4f3f0;
-  color: #625e59;
-  font-size: 10px;
+  padding: 12px 16px;
+  background: #f3f2ef;
+  color: #514d48;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.procedure-table td { padding: 12px 16px; border-bottom: 1px solid #e9e8e5; font-size: 12px; }
+.procedure-table td { padding: 14px 16px; border-bottom: 1px solid #e7e5e0; font-size: 13px; vertical-align: middle; }
 .procedure-table tbody tr:last-child td { border-bottom: 0; }
-.procedure-table tbody tr:hover { background: #faf9f6; }
+.procedure-table tbody tr:hover { background: #f8f8f5; }
 .procedure-table__code, .procedure-table__date { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
 .procedure-table__code { color: #005452; font-size: 11px !important; }
-.procedure-table__title { min-width: 230px; }
-.procedure-table__title span { display: block; color: #1b1c1a; font-size: 12px; font-weight: 500; }
+.procedure-table__title { min-width: 0; overflow-wrap: anywhere; }
+.procedure-table__title span { display: block; color: #1b1c1a; font-size: 13px; font-weight: 550; line-height: 1.4; }
 .procedure-table__title small { display: block; margin-top: 2px; color: #6e7978; font-size: 10px; line-height: 1.45; }
-.procedure-table__date { color: #625e59; font-size: 10px !important; }
-.procedure-table__pill { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 10px; line-height: 1.2; white-space: nowrap; }
-.procedure-table__type--public, .procedure-table__type--restricted, .procedure-table__type--direct { background: #efeeeb; color: #625e59; }
-.procedure-table__status--initial { background: #efeeeb; color: #625e59; }
-.procedure-table__status--warning { background: #ffebe2; color: #a24800; }
-.procedure-table__status--analysis { background: #e9e8e5; color: #005452; }
-.procedure-table__status--award { background: #efeeeb; color: #1b1c1a; }
+.procedure-table__date { color: #514d48; font-size: 11px !important; }
+.procedure-table__pill { display: inline-flex; align-items: center; min-height: 22px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 550; line-height: 1.2; white-space: nowrap; }
+.procedure-table__type--public, .procedure-table__type--restricted, .procedure-table__type--direct { background: #efeeeb; color: #494540; }
+.procedure-table__status--initial { background: #e8f1ef; color: #075b57; }
+.procedure-table__status--warning { background: #fff0e8; color: #9a3f08; }
+.procedure-table__status--analysis { background: #e6f1f0; color: #005452; }
+.procedure-table__status--award { background: #eeece8; color: #393632; }
+.procedure-table__status--missing { background: #f3f2ef; color: #625e59; }
 .procedure-table__actions-heading, .procedure-table__action { text-align: right; }
-.procedure-table__action a { display: inline-flex; align-items: center; gap: 3px; color: #005452; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.procedure-table__action a { display: inline-flex; align-items: center; gap: 3px; color: #005452; font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .procedure-table__action a:hover { color: #0f6e6b; text-decoration: underline; }
 .procedure-table__empty { padding: 28px 16px !important; color: #625e59; text-align: center; }
 .procedure-table__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #e9e8e5; color: #625e59; font-size: 11px; }

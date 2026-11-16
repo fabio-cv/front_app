@@ -183,6 +183,7 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
               const detail = field(item);
               const itemType = procedureType(item);
               const itemStatus = field(item, "estado_atual");
+              const hasStatus = itemStatus !== "â€”";
               const published = field(item, "data_publicacao");
               const href = field(item, "url", "link", "href");
               return (
@@ -204,9 +205,9 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
                   </td>
                   <td>
                     <span
-                      className={`procedure-table__pill procedure-table__status--${statusStyle(itemStatus)}`}
+                      className={`procedure-table__pill procedure-table__status--${hasStatus ? statusStyle(itemStatus) : "missing"}`}
                     >
-                      {itemStatus}
+                      {hasStatus ? itemStatus : "Por definir"}
                     </span>
                   </td>
                   <td className="procedure-table__action">
