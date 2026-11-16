@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
 import { ProcedureFilters } from "./procedure-filters";
 import { ProcedureTable } from "./table-concursos";
 import "./status-cards.css";
@@ -90,6 +91,7 @@ export function ProcedureStatusCards() {
         className="procedure-status"
         aria-label="Indicadores de estado dos procedimentos"
       >
+       
         <div className="procedure-status__grid">
           {procedureStatuses.map(({ label, key, tone }) => (
             <article className="procedure-status-card" key={label}>
