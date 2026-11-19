@@ -1,4 +1,3 @@
-import { Plus } from "lucide-react"
 import "./navbar.css"
 
 const navigationItems = [
@@ -31,15 +30,6 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-
-
-        <div>
-          <button className="procedure-status__new-button" type="button">
-            <Plus aria-hidden="true" size={18} />
-            <span>Novo procedimento</span>
-          </button>
-        </div>
-
       </div>
     </header>
   )
