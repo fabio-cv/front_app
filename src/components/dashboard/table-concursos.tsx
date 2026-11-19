@@ -5,6 +5,7 @@ import "./table-concursos.css";
 type Procedure = Record<string, unknown>;
 type ProcedureTableProps = { search: string; type: string; status: string };
 const PAGE_SIZE = 7;
+const API_PAGE_LIMIT = 500;
 
 const field = (item: Procedure, ...keys: string[]) => {
   for (const key of keys) {
@@ -98,15 +99,25 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
         return;
       }
       try {
-        const response = await fetch(`${apiUrl}/concursos`, {
-          signal: controller.signal,
-        });
+        const allRows: Procedure[] = [];
+        let offset = 0;
 
-        // console.log(response);
+        while (true) {
+          const response = await fetch(
+            `${apiUrl}/concursos?limit=${API_PAGE_LIMIT}&offset=${offset}`,
+            { signal: controller.signal },
+          );
 
-        if (!response.ok) throw new Error(`A API estado: ${response.status}.`);
-        const rows = getRows(await response.json());
-        setProcedures(rows);
+          if (!response.ok)
+            throw new Error(`A API respondeu com o estado ${response.status}.`);
+
+          const rows = getRows(await response.json());
+          allRows.push(...rows);
+          if (rows.length < API_PAGE_LIMIT) break;
+          offset += rows.length;
+        }
+
+        setProcedures(allRows);
         setError(null);
       } catch (requestError) {
         if (controller.signal.aborted) return;
@@ -183,7 +194,7 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
               const detail = field(item);
               const itemType = procedureType(item);
               const itemStatus = field(item, "estado_atual");
-              const hasStatus = itemStatus !== "â€”";
+              const hasStatus = itemStatus !== "—";
               const published = field(item, "data_publicacao");
               const href = field(item, "url", "link", "href");
               return (

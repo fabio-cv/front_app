@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
-    envPrefix: ["VITE_", "API_URL"],
+    envPrefix: "VITE_",
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),
