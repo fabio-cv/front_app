@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
   preco_base: "Preço base",
   prazo_execucao: "Prazo de execução",
 };
-const primaryFields = ["codigo_procedimento", "titulo", "tipo_procedimento", "entidade_adjudicante", "data_publicacao", "estado_atual"];
+const primaryFields = ["id_concurso", "codigo_procedimento", "titulo", "tipo_procedimento", "data_publicacao", "estado_atual"];
 
 function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
@@ -115,7 +115,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
   const title = displayValue(record.titulo);
   const documents = documentLinks(record);
   const visibleFields = [...new Set([...primaryFields, ...Object.keys(record)])]
-    .filter((key) => key !== "id" && !isDocumentField(key) && (primaryFields.includes(key) || Object.hasOwn(record, key)));
+    .filter((key) => key !== "id" && key !== "entidade_adjudicante" && !isDocumentField(key) && (primaryFields.includes(key) || Object.hasOwn(record, key)));
 
   function beginEdit() {
     const editable = Object.fromEntries(Object.entries(record)
