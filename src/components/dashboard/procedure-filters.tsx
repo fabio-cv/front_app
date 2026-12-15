@@ -1,18 +1,16 @@
-import { ChevronDown, Download, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import "./procedure-filters.css";
 
 type ProcedureFiltersProps = {
   onSearchChange?: (value: string) => void;
   onTypeChange?: (value: string) => void;
   onStatusChange?: (value: string) => void;
-  onExport?: () => void;
 };
 
 export function ProcedureFilters({
   onSearchChange,
   onTypeChange,
   onStatusChange,
-  onExport,
 }: ProcedureFiltersProps) {
   return (
     <section className="procedure-filters" aria-label="Filtros de procedimentos">

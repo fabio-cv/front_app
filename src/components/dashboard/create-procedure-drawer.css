@@ -1,0 +1,76 @@
+.create-procedure__scrim {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(28 25 23 / 35%);
+  text-align: left;
+}
+
+.create-procedure {
+  display: flex;
+  width: min(100%, 480px);
+  height: 100%;
+  flex-direction: column;
+  border-left: 1px solid #dcdad5;
+  background: #fff;
+  color: #1c1917;
+  font-family: "Geist Variable", Arial, sans-serif;
+}
+
+.create-procedure__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 25px 28px 20px;
+  border-bottom: 1px solid #e5e4de;
+}
+
+.create-procedure__eyebrow { color: #0f6e6b; font-size: 10px; font-weight: 650; letter-spacing: .09em; }
+.create-procedure__header h2 { margin: 5px 0 0; color: #1c1917; font-size: 21px; font-weight: 600; }
+.create-procedure__icon-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #e5e4de; border-radius: 4px; background: #fff; color: #57534e; cursor: pointer; }
+.create-procedure__icon-button:hover, .create-procedure__cancel:hover { background: #f7f6f3; }
+.create-procedure__form { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 20px; overflow: auto; padding: 24px 28px; }
+.create-procedure__intro { margin: 0 0 2px; color: #6b6560; font-size: 13px; line-height: 1.55; }
+.create-procedure__form label { display: flex; flex-direction: column; gap: 7px; color: #57534e; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.create-procedure__form label span { display: inline; color: #0f6e6b; }
+.create-procedure__form input, .create-procedure__form select { width: 100%; height: 40px; box-sizing: border-box; padding: 0 11px; border: 1px solid #dcdad5; border-radius: 4px; background: #fff; color: #292524; font: 400 13px "Geist Variable", Arial, sans-serif; letter-spacing: normal; }
+.create-procedure__form input::placeholder { color: #a8a29e; }
+.create-procedure__form input:focus, .create-procedure__form select:focus { border-color: #0f6e6b; outline: 2px solid #0f6e6b; outline-offset: 1px; }
+.create-procedure__error { margin: 0; padding: 10px 12px; border: 1px solid #fecaca; border-radius: 4px; background: #fef2f2; color: #b91c1c; font-size: 12px; overflow-wrap: anywhere; }
+.create-procedure__footer { display: flex; justify-content: flex-end; gap: 10px; margin: auto -28px -24px; padding: 16px 28px; border-top: 1px solid #e5e4de; background: #fff; }
+.create-procedure__cancel, .create-procedure__submit { min-height: 38px; padding: 0 15px; border: 1px solid #dcdad5; border-radius: 4px; font: 500 12px "Geist Variable", Arial, sans-serif; cursor: pointer; }
+.create-procedure__cancel { background: #fff; color: #292524; }
+.create-procedure__submit { border-color: #0f6e6b; background: #0f6e6b; color: #fff; }
+.create-procedure__submit:hover { background: #005452; }
+.create-procedure__cancel:disabled, .create-procedure__submit:disabled { cursor: wait; opacity: .65; }
+.create-procedure__cancel:focus-visible, .create-procedure__submit:focus-visible, .create-procedure__icon-button:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
+.procedure-details__body { min-height: 0; flex: 1; overflow: auto; padding: 24px 28px; }
+.procedure-details__notice { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #e5e4de; border-radius: 4px; background: #f7f6f3; color: #57534e; font-size: 12px; }
+.procedure-details__section h3 { margin: 0 0 14px; color: #1c1917; font-size: 13px; font-weight: 650; }
+.procedure-details__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.procedure-details__item { min-width: 0; padding: 13px 0; border-bottom: 1px solid #eeece8; }
+.procedure-details__item dt { margin-bottom: 5px; color: #78716c; font-size: 10px; font-weight: 600; letter-spacing: .045em; text-transform: uppercase; }
+.procedure-details__item dd { margin: 0; color: #292524; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.procedure-details__footer { display: flex; justify-content: flex-end; padding: 15px 28px; border-top: 1px solid #e5e4de; }
+.procedure-details__documents { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5e4de; }
+.procedure-details__documents h3 { margin: 0 0 12px; color: #1c1917; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.procedure-details__documents ul { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.procedure-details__documents li { min-width: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.procedure-details__documents a { color: #1683f8; text-decoration: none; }
+.procedure-details__documents a:hover { text-decoration: underline; }
+.procedure-details__documents a:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
+.procedure-details__documents p { margin: 0; color: #78716c; font-size: 13px; }
+
+@media (max-width: 520px) {
+  .create-procedure { width: 100%; }
+  .create-procedure__header { padding: 20px 18px 16px; }
+  .create-procedure__form { gap: 17px; padding: 20px 18px; }
+  .create-procedure__footer { margin: auto -18px -20px; padding: 14px 18px; }
+  .create-procedure__footer button { flex: 1; }
+  .procedure-details__body { padding: 20px 18px; }
+  .procedure-details__grid { grid-template-columns: 1fr; }
+  .procedure-details__footer { padding: 14px 18px; }
+}

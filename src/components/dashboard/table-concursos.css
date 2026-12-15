@@ -44,8 +44,9 @@
 .procedure-table__status--award { background: #eeece8; color: #393632; }
 .procedure-table__status--missing { background: #f3f2ef; color: #625e59; }
 .procedure-table__actions-heading, .procedure-table__action { text-align: right; }
-.procedure-table__action a { display: inline-flex; align-items: center; gap: 3px; color: #005452; font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
-.procedure-table__action a:hover { color: #0f6e6b; text-decoration: underline; }
+.procedure-table__action button { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; color: #005452; font: inherit; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.procedure-table__action button:hover { color: #0f6e6b; text-decoration: underline; }
+.procedure-table__action button:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
 .procedure-table__empty { padding: 28px 16px !important; color: #625e59; text-align: center; }
 .procedure-table__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #e9e8e5; color: #625e59; font-size: 11px; }
 .procedure-table__footer strong { margin: 0 3px; color: #1b1c1a; font-family: ui-monospace, Consolas, monospace; font-weight: 500; }

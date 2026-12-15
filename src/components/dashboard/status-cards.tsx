@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { ProcedureFilters } from "./procedure-filters";
 import { ProcedureTable } from "./table-concursos";
+import { CreateProcedureDrawer } from "./create-procedure-drawer";
 import "./status-cards.css";
 
 type ProcedureSummary = {
@@ -44,6 +45,8 @@ export function ProcedureStatusCards() {
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [status, setStatus] = useState("");
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [createdProcedure, setCreatedProcedure] = useState<Record<string, unknown> | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -91,7 +94,15 @@ export function ProcedureStatusCards() {
         className="procedure-status"
         aria-label="Indicadores de estado dos procedimentos"
       >
-       
+        <div className="procedure-status__header">
+          <div>
+            <h1 className="procedure-status__title">Concursos</h1>
+            <p className="procedure-status__description">Consulte e gira os procedimentos de contratação pública.</p>
+          </div>
+          <button className="procedure-status__new-button" type="button" onClick={() => setIsCreateOpen(true)}>
+            <Plus size={16} aria-hidden="true" /> Adicionar concurso
+          </button>
+        </div>
         <div className="procedure-status__grid">
           {procedureStatuses.map(({ label, key, tone }) => (
             <article className="procedure-status-card" key={label}>
@@ -108,7 +119,7 @@ export function ProcedureStatusCards() {
           ))}
         </div>
         <ProcedureFilters onSearchChange={setSearch} onTypeChange={setType} onStatusChange={setStatus} />
-        <ProcedureTable search={search} type={type} status={status} />
+        <ProcedureTable search={search} type={type} status={status} createdProcedure={createdProcedure} />
         {error && (
           <p className="procedure-status__message" role="alert">
             {error}
@@ -120,6 +131,10 @@ export function ProcedureStatusCards() {
           </p>
         )}
       </section>
+      <CreateProcedureDrawer open={isCreateOpen} onClose={() => setIsCreateOpen(false)} onCreated={(procedure) => {
+        setCreatedProcedure(procedure);
+        setIsCreateOpen(false);
+      }} />
     </main>
   );
 }

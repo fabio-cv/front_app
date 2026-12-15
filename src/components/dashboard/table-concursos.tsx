@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { ProcedureDetailsDrawer } from "./procedure-details-drawer";
 import "./table-concursos.css";
 
 type Procedure = Record<string, unknown>;
-type ProcedureTableProps = { search: string; type: string; status: string };
+type ProcedureTableProps = { search: string; type: string; status: string; createdProcedure?: Procedure | null };
 const PAGE_SIZE = 7;
 const API_PAGE_LIMIT = 500;
 
@@ -83,11 +84,20 @@ function getRows(data: unknown): Procedure[] {
   return [];
 }
 
-export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
+export function ProcedureTable({ search, type, status, createdProcedure }: ProcedureTableProps) {
   const [procedures, setProcedures] = useState<Procedure[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(0);
+  const [selectedProcedure, setSelectedProcedure] = useState<Procedure | null>(null);
+
+  useEffect(() => {
+    if (!createdProcedure) return;
+    setProcedures((current) => [createdProcedure, ...current.filter((item) =>
+      field(item, "codigo_procedimento") !== field(createdProcedure, "codigo_procedimento"),
+    )]);
+    setPage(0);
+  }, [createdProcedure]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -196,7 +206,6 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
               const itemStatus = field(item, "estado_atual");
               const hasStatus = itemStatus !== "—";
               const published = field(item, "data_publicacao");
-              const href = field(item, "url", "link", "href");
               return (
                 <tr key={`${code}-${index}`}>
                   <td className="procedure-table__code">{code}</td>
@@ -222,13 +231,9 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
                     </span>
                   </td>
                   <td className="procedure-table__action">
-                    <a
-                      href={
-                        href === "—" ? `#${encodeURIComponent(code)}` : href
-                      }
-                    >
+                    <button type="button" onClick={() => setSelectedProcedure(item)}>
                       Abrir ficha <ChevronRight size={15} aria-hidden="true" />
-                    </a>
+                    </button>
                   </td>
                 </tr>
               );
@@ -285,6 +290,7 @@ export function ProcedureTable({ search, type, status }: ProcedureTableProps) {
           </button>
         </nav>
       </footer>
+      <ProcedureDetailsDrawer procedure={selectedProcedure} onClose={() => setSelectedProcedure(null)} />
     </section>
   );
 }
