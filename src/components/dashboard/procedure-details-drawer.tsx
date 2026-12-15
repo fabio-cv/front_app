@@ -181,16 +181,6 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
       <aside className="create-procedure procedure-details" role="dialog" aria-modal="true" aria-labelledby="procedure-details-title">
         <header className="create-procedure__header">
           <div className="procedure-details__heading"><span className="create-procedure__eyebrow">INFORMAÇÕES GERAIS</span></div>
-          <div className="procedure-details__header-actions">
-            {editing ? <>
-              <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
-              <button className="procedure-details__edit-button procedure-details__edit-button--primary" type="button" onClick={() => void saveChanges()} disabled={saving}><Save size={14} />{saving ? "A guardar…" : "Guardar"}</button>
-            </> : <>
-              <button className="procedure-details__edit-button" type="button" onClick={beginEdit} disabled={saving}><Pencil size={14} />Editar</button>
-              <button className="procedure-details__edit-button procedure-details__edit-button--danger" type="button" onClick={() => void deleteProcedure()} disabled={saving}><img src={deleteIcon} alt="" />Eliminar</button>
-            </>}
-            <button className="create-procedure__icon-button" type="button" onClick={onClose} aria-label="Fechar ficha" disabled={saving}><X size={17} /></button>
-          </div>
         </header>
         <div className="procedure-details__body">
           {loading && <p className="procedure-details__notice" role="status">A carregar informação completa…</p>}
@@ -223,7 +213,18 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
             ) : <p>Não existem documentos associados a este concurso.</p>}
           </section>
         </div>
-        <footer className="procedure-details__footer"><button className="create-procedure__cancel" type="button" onClick={onClose}>Fechar ficha</button></footer>
+        <footer className="procedure-details__footer">
+          <div className="procedure-details__header-actions">
+            {editing ? <>
+              <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
+              <button className="procedure-details__edit-button procedure-details__edit-button--primary" type="button" onClick={() => void saveChanges()} disabled={saving}><Save size={14} />{saving ? "A guardar…" : "Guardar"}</button>
+            </> : <>
+              <button className="procedure-details__edit-button" type="button" onClick={beginEdit} disabled={saving}><Pencil size={14} />Editar</button>
+              <button className="procedure-details__edit-button procedure-details__edit-button--danger" type="button" onClick={() => void deleteProcedure()} disabled={saving}><img src={deleteIcon} alt="" />Eliminar</button>
+            </>}
+          </div>
+          <button className="create-procedure__cancel" type="button" onClick={onClose}>Fechar ficha</button>
+        </footer>
       </aside>
     </div>
   );

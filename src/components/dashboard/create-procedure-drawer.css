@@ -80,7 +80,7 @@
 .procedure-details__item { min-width: 0; padding: 13px 0; border-bottom: 1px solid #eeece8; }
 .procedure-details__item dt { margin-bottom: 5px; color: #78716c; font-size: 10px; font-weight: 600; letter-spacing: .045em; text-transform: uppercase; }
 .procedure-details__item dd { margin: 0; color: #292524; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
-.procedure-details__footer { display: flex; justify-content: flex-end; padding: 15px 28px; border-top: 1px solid #e5e4de; }
+.procedure-details__footer { display: flex; justify-content: flex-end; gap: 10px; padding: 15px 28px; border-top: 1px solid #e5e4de; }
 .procedure-details__documents { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5e4de; }
 .procedure-details__documents h3 { margin: 0 0 12px; color: #1c1917; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
 .procedure-details__documents ul { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
