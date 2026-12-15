@@ -219,7 +219,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
               <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
               <button className="procedure-details__edit-button procedure-details__edit-button--primary" type="button" onClick={() => void saveChanges()} disabled={saving}><Save size={14} />{saving ? "A guardar…" : "Guardar"}</button>
             </> : <>
-              <button className="procedure-details__edit-button" type="button" onClick={beginEdit} disabled={saving}><Pencil size={14} />Editar</button>
+              <button className="procedure-details__edit-button procedure-details__edit-button--primary" type="button" onClick={beginEdit} disabled={saving}><Pencil size={14} />Editar</button>
               <button className="procedure-details__edit-button procedure-details__edit-button--danger" type="button" onClick={() => void deleteProcedure()} disabled={saving}><img src={deleteIcon} alt="" />Eliminar</button>
             </>}
           </div>
