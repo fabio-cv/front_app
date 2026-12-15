@@ -20,6 +20,7 @@ const labels: Record<string, string> = {
   preco_base: "Preço base",
   prazo_execucao: "Prazo de execução",
 };
+const primaryFields = ["id", "codigo_procedimento", "titulo", "tipo_procedimento", "entidade_adjudicante", "data_publicacao", "estado_atual"];
 
 function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
@@ -111,9 +112,10 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
 
   if (!procedure) return null;
   const record = details ?? procedure;
-  const code = displayValue(record.codigo_procedimento);
   const title = displayValue(record.titulo);
   const documents = documentLinks(record);
+  const visibleFields = [...new Set([...primaryFields, ...Object.keys(record)])]
+    .filter((key) => !isDocumentField(key) && (primaryFields.includes(key) || Object.hasOwn(record, key)));
 
   function beginEdit() {
     const editable = Object.fromEntries(Object.entries(record)
@@ -178,7 +180,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
     <div className="create-procedure__scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="create-procedure procedure-details" role="dialog" aria-modal="true" aria-labelledby="procedure-details-title">
         <header className="create-procedure__header">
-          <div className="procedure-details__heading"><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO</span><span className="procedure-details__code">{code}</span><h2 id="procedure-details-title">{title}</h2></div>
+          <div className="procedure-details__heading"><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO</span><h2 id="procedure-details-title">{title}</h2></div>
           <div className="procedure-details__header-actions">
             {editing ? <>
               <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
@@ -196,11 +198,14 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
           <section className="procedure-details__section" aria-label="Informações do concurso">
             <h3>Dados do procedimento</h3>
             <dl className="procedure-details__grid">
-              {Object.entries(record).filter(([key]) => !isDocumentField(key)).map(([key, value]) => (
+              {visibleFields.map((key) => {
+                const value = record[key];
+                return (
                 <div className="procedure-details__item" key={key}>
                   <dt>{displayLabel(key)}</dt><dd>{editing && Object.hasOwn(editValues, key) ? <input className="procedure-details__edit-input" aria-label={displayLabel(key)} value={editValues[key]} onChange={(event) => setEditValues((current) => ({ ...current, [key]: event.target.value }))} /> : displayValue(value)}</dd>
                 </div>
-              ))}
+                );
+              })}
             </dl>
           </section>
           <section className="procedure-details__documents" aria-labelledby="procedure-documents-title">

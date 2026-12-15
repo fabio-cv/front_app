@@ -10,7 +10,7 @@
 
 .create-procedure {
   display: flex;
-  width: min(100%, 480px);
+  width: min(100%, 560px);
   height: 100%;
   flex-direction: column;
   border-left: 1px solid #dcdad5;
@@ -47,7 +47,7 @@
 .create-procedure__submit:hover { background: #1642d1; }
 .create-procedure__cancel:disabled, .create-procedure__submit:disabled { cursor: wait; opacity: .65; }
 .create-procedure__cancel:focus-visible, .create-procedure__submit:focus-visible, .create-procedure__icon-button:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
-.create-procedure:not(.procedure-details) { width: min(100%, 520px); }
+.create-procedure:not(.procedure-details) { width: min(100%, 560px); }
 .create-procedure:not(.procedure-details) .create-procedure__header { padding: 25px 28px 22px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
 .create-procedure__heading { display: flex; align-items: center; gap: 13px; }
 .create-procedure__icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #c6d2ff; border-radius: 10px; background: #eef1ff; color: #2454ea; }
@@ -67,6 +67,7 @@
 .create-procedure:not(.procedure-details) .create-procedure__form label span { margin-left: 2px; }
 .create-procedure:not(.procedure-details) .create-procedure__form input,
 .create-procedure:not(.procedure-details) .create-procedure__form select { height: 42px; border-color: #e2e0da; border-radius: 6px; transition: border-color 140ms ease, background 140ms ease; }
+.create-procedure:not(.procedure-details) .create-procedure__form select { appearance: none; padding-right: 36px; line-height: normal; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23292524' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; }
 .create-procedure:not(.procedure-details) .create-procedure__form input:hover,
 .create-procedure:not(.procedure-details) .create-procedure__form select:hover { border-color: #c8c5bd; }
 .create-procedure:not(.procedure-details) .create-procedure__footer { margin-top: auto; padding-top: 14px; padding-bottom: 14px; }
@@ -88,8 +89,8 @@
 .procedure-details__documents a:hover { text-decoration: underline; }
 .procedure-details__documents a:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
 .procedure-details__documents p { margin: 0; color: #78716c; font-size: 13px; }
-.procedure-details .create-procedure__header { align-items: flex-start; padding: 28px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
-.procedure-details__header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.procedure-details .create-procedure__header { align-items: flex-start; flex-wrap: wrap; padding: 28px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
+.procedure-details__header-actions { display: flex; max-width: 100%; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
 .procedure-details__edit-button { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 1px solid #dcdad5; border-radius: 5px; background: #fff; color: #374151; font: 550 11px Inter, "Inter Fallback", Arial, sans-serif; white-space: nowrap; cursor: pointer; }
 .procedure-details__edit-button:hover { background: #f7f8fa; }
 .procedure-details__edit-button--primary { border-color: #2454ea; background: #2454ea; color: #fff; }
@@ -101,10 +102,10 @@
 .procedure-details__edit-button:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
 .procedure-details__edit-input { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 8px; border: 1px solid #c6d2ff; border-radius: 5px; color: #172033; font: inherit; }
 .procedure-details__edit-input:focus { border-color: #2454ea; outline: 2px solid #2454ea; outline-offset: 1px; }
-.procedure-details__heading { display: grid; grid-template-columns: max-content max-content; align-items: center; gap: 7px 10px; }
+.procedure-details__heading { display: grid; min-width: 0; flex: 1 1 240px; grid-template-columns: max-content max-content; align-items: center; gap: 7px 10px; }
 .procedure-details__heading .create-procedure__eyebrow { grid-column: 1; }
 .procedure-details__code { padding: 3px 8px; border: 1px solid #c6d2ff; border-radius: 999px; background: #eef1ff; color: #2454ea; font: 600 10px ui-monospace, monospace; }
-.procedure-details__heading h2 { grid-column: 1 / -1; max-width: 360px; margin-top: 5px; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
+.procedure-details__heading h2 { grid-column: 1 / -1; max-width: none; margin-top: 5px; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .procedure-details__body { padding-top: 24px; background: #fbfbfa; }
 .procedure-details__section h3 { margin-bottom: 12px; font-size: 14px; }
 .procedure-details__grid { gap: 10px; }
