@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, FileText, Pencil, Save, X } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowUpRight, FileText, Paperclip, Pencil, Plus, RefreshCw, Save, X } from "lucide-react";
 import deleteIcon from "../icons/delete.png";
 import "./create-procedure-drawer.css";
 
@@ -75,6 +75,9 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
   const [editing, setEditing] = useState(false);
   const [editValues, setEditValues] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  const [addingDocument, setAddingDocument] = useState(false);
+  const [documentName, setDocumentName] = useState("");
+  const [documentPath, setDocumentPath] = useState("");
 
   useEffect(() => {
     if (!procedure) return;
@@ -155,6 +158,69 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
     }
   }
 
+  async function refreshDetails() {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const identifier = procedure?.codigo_procedimento;
+    if (!apiUrl || identifier === undefined || identifier === null) {
+      setError("Não foi possível identificar o concurso para atualizar os documentos.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(`${apiUrl}/concursos/${encodeURIComponent(String(identifier))}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error((await response.text()) || `A API respondeu com o estado ${response.status}.`);
+      const data: unknown = await response.json();
+      if (typeof data !== "object" || data === null || Array.isArray(data)) throw new Error("A resposta da API não contém os dados do concurso.");
+      setDetails(data as Procedure);
+      onUpdated(data as Procedure);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Não foi possível atualizar os documentos.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function addDocumentReference(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const procedureId = record.id_concurso;
+    if (!apiUrl || procedureId === undefined || procedureId === null) {
+      setError("Não foi possível identificar o concurso para associar o anexo.");
+      return;
+    }
+    setSaving(true);
+    setError("");
+    try {
+      const stateResponse = await fetch(`${apiUrl}/estado_concursos/${encodeURIComponent(String(procedureId))}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!stateResponse.ok) throw new Error((await stateResponse.text()) || `A API respondeu com o estado ${stateResponse.status}.`);
+      const stateData: unknown = await stateResponse.json();
+      if (typeof stateData !== "object" || stateData === null || Array.isArray(stateData)) throw new Error("A API não devolveu o estado atual do concurso.");
+      const state = stateData as Record<string, unknown>;
+      const stateId = state.id_estado ?? state.id;
+      if (stateId === undefined || stateId === null) throw new Error("Não foi possível identificar o estado atual do concurso.");
+
+      const response = await fetch(`${apiUrl}/estado_concursos/${encodeURIComponent(String(stateId))}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ anexos: [{ nome_anexo: documentName.trim(), caminho_anexo: documentPath.trim() }] }),
+      });
+      if (!response.ok) throw new Error((await response.text()) || `A API respondeu com o estado ${response.status}.`);
+      setDocumentName("");
+      setDocumentPath("");
+      setAddingDocument(false);
+      await refreshDetails();
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Não foi possível associar o anexo.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function deleteProcedure() {
     const identifier = record.codigo_procedimento ?? record.id;
     const apiUrl = import.meta.env.VITE_API_URL;
@@ -199,7 +265,19 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
             </dl>
           </section>
           <section className="procedure-details__documents" aria-labelledby="procedure-documents-title">
-            <h3 id="procedure-documents-title">Documentos do Concurso</h3>
+            <div className="procedure-details__documents-heading">
+              <h3 id="procedure-documents-title">Documentos do Concurso</h3>
+              <div className="procedure-details__document-actions">
+                <button className="procedure-details__document-action" type="button" onClick={() => setAddingDocument((current) => !current)} disabled={saving}><Plus size={15} />Associar anexo</button>
+                <button className="procedure-details__refresh-button" type="button" onClick={() => void refreshDetails()} disabled={loading || saving} aria-label="Atualizar documentos" title="Atualizar documentos"><RefreshCw size={15} className={loading ? "is-spinning" : undefined} /></button>
+              </div>
+            </div>
+            {addingDocument && <form className="procedure-details__document-form" onSubmit={(event) => void addDocumentReference(event)}>
+              <p>Associe uma referência interna. O ficheiro não é carregado para a aplicação.</p>
+              <label>Nome do anexo<input required maxLength={100} value={documentName} onChange={(event) => setDocumentName(event.target.value)} placeholder="Ex.: Anúncio do concurso" /></label>
+              <label>Caminho interno<input required maxLength={255} value={documentPath} onChange={(event) => setDocumentPath(event.target.value)} placeholder="Caminho interno do documento" /></label>
+              <div><button className="create-procedure__cancel" type="button" onClick={() => setAddingDocument(false)} disabled={saving}>Cancelar</button><button className="procedure-details__edit-button procedure-details__edit-button--primary" type="submit" disabled={saving}><Paperclip size={14} />{saving ? "A associar…" : "Associar anexo"}</button></div>
+            </form>}
             {documents.length > 0 ? (
               <ul>
                 {documents.map((document, index) => (

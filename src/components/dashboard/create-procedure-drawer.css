@@ -116,7 +116,23 @@
 .procedure-details__item dt { margin-bottom: 7px; font-size: 9px; letter-spacing: .075em; }
 .procedure-details__item dd { font-size: 13px; font-weight: 520; }
 .procedure-details__documents { margin-top: 24px; padding-top: 22px; border-top: 0; }
-.procedure-details__documents h3 { margin-bottom: 13px; font-size: 17px; }
+.procedure-details__documents-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.procedure-details__documents h3 { margin: 0; font-size: 17px; }
+.procedure-details__document-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+.procedure-details__document-action, .procedure-details__refresh-button { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 1px solid #dcdad5; border-radius: 5px; background: #fff; color: #374151; font: 500 11px Inter, "Inter Fallback", Arial, sans-serif; cursor: pointer; }
+.procedure-details__refresh-button { width: 32px; padding: 0; }
+.procedure-details__document-action:hover, .procedure-details__refresh-button:hover { background: #f7f8fa; }
+.procedure-details__document-action:disabled, .procedure-details__refresh-button:disabled { cursor: wait; opacity: .6; }
+.procedure-details__document-form { display: flex; flex-direction: column; gap: 11px; margin: 0 0 14px; padding: 14px; border: 1px solid #e9e8e3; border-radius: 7px; background: #fff; }
+.procedure-details__document-form p { margin: 0; color: #78716c; font-size: 12px; line-height: 1.45; }
+.procedure-details__document-form label { display: flex; flex-direction: column; gap: 6px; color: #57534e; font-size: 10px; font-weight: 600; }
+.procedure-details__document-form input { width: 100%; min-height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid #dcdad5; border-radius: 5px; background: #fff; color: #292524; font: 400 12px Inter, "Inter Fallback", Arial, sans-serif; }
+.procedure-details__document-form input:focus { border-color: #2454ea; outline: 2px solid #2454ea; outline-offset: 1px; }
+.procedure-details__document-form > div { display: flex; justify-content: flex-end; gap: 8px; }
+.procedure-details__document-form > div button { min-height: 34px; }
+.procedure-details__document-form .procedure-details__edit-button { width: auto; }
+.procedure-details__documents .is-spinning { animation: document-refresh-spin 800ms linear infinite; }
+@keyframes document-refresh-spin { to { transform: rotate(360deg); } }
 .procedure-details__documents ul { gap: 8px; }
 .procedure-details__documents li { display: flex; min-height: 48px; align-items: center; gap: 11px; padding: 0 12px; border: 1px solid #e9e8e3; border-radius: 7px; background: #fff; color: #2454ea; }
 .procedure-details__documents li > svg { flex: 0 0 auto; color: #2454ea; }
@@ -136,6 +152,8 @@
   .create-procedure__fields--two { grid-template-columns: 1fr; }
   .procedure-details__body { padding: 20px 18px; }
   .procedure-details__grid { grid-template-columns: 1fr; }
+  .procedure-details__documents-heading { align-items: flex-start; flex-wrap: wrap; }
+  .procedure-details__document-actions { margin-left: auto; }
   .procedure-details__footer { padding: 14px 18px; }
   .procedure-details__footer > button,
   .procedure-details__footer .procedure-details__edit-button { width: auto; min-width: 0; flex: 1 1 0; padding-right: 6px; padding-left: 6px; }
