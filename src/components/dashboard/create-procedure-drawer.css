@@ -47,6 +47,31 @@
 .create-procedure__submit:hover { background: #005452; }
 .create-procedure__cancel:disabled, .create-procedure__submit:disabled { cursor: wait; opacity: .65; }
 .create-procedure__cancel:focus-visible, .create-procedure__submit:focus-visible, .create-procedure__icon-button:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
+.create-procedure:not(.procedure-details) { width: min(100%, 520px); }
+.create-procedure:not(.procedure-details) .create-procedure__header { padding: 25px 28px 22px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
+.create-procedure__heading { display: flex; align-items: center; gap: 13px; }
+.create-procedure__icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #d8e9e7; border-radius: 10px; background: #f1f8f7; color: #0f6e6b; }
+.create-procedure__heading h2 { margin-top: 3px; font-size: 22px; letter-spacing: -.035em; }
+.create-procedure__heading p { margin: 5px 0 0; color: #78716c; font-size: 12px; }
+.create-procedure:not(.procedure-details) .create-procedure__form { gap: 22px; padding-top: 19px; background: #fbfbfa; }
+.create-procedure__intro { margin: 0; padding: 10px 12px; border: 1px solid #e5e4de; border-radius: 6px; background: #fff; font-size: 11px; }
+.create-procedure__intro span { color: #0f6e6b; font-weight: 700; }
+.create-procedure__section { display: flex; flex-direction: column; gap: 16px; }
+.create-procedure__section-heading { display: flex; align-items: center; gap: 11px; padding-bottom: 12px; border-bottom: 1px solid #e9e8e3; }
+.create-procedure__section-heading > span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px; background: #eaf4f3; color: #0f6e6b; font: 650 10px ui-monospace, monospace; }
+.create-procedure__section-heading h3 { margin: 0; color: #292524; font-size: 13px; font-weight: 650; }
+.create-procedure__section-heading p { margin: 2px 0 0; color: #8a847d; font-size: 11px; }
+.create-procedure__fields { display: grid; gap: 14px; }
+.create-procedure__fields--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.create-procedure:not(.procedure-details) .create-procedure__form label { gap: 8px; color: #57534e; font-size: 9px; letter-spacing: .07em; }
+.create-procedure:not(.procedure-details) .create-procedure__form label span { margin-left: 2px; }
+.create-procedure:not(.procedure-details) .create-procedure__form input,
+.create-procedure:not(.procedure-details) .create-procedure__form select { height: 42px; border-color: #e2e0da; border-radius: 6px; transition: border-color 140ms ease, background 140ms ease; }
+.create-procedure:not(.procedure-details) .create-procedure__form input:hover,
+.create-procedure:not(.procedure-details) .create-procedure__form select:hover { border-color: #c8c5bd; }
+.create-procedure:not(.procedure-details) .create-procedure__footer { margin-top: auto; padding-top: 14px; padding-bottom: 14px; }
+.create-procedure:not(.procedure-details) .create-procedure__submit { min-width: 148px; border-radius: 6px; font-weight: 600; }
+.create-procedure:not(.procedure-details) .create-procedure__cancel { border-radius: 6px; }
 .procedure-details__body { min-height: 0; flex: 1; overflow: auto; padding: 24px 28px; }
 .procedure-details__notice { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #e5e4de; border-radius: 4px; background: #f7f6f3; color: #57534e; font-size: 12px; }
 .procedure-details__section h3 { margin: 0 0 14px; color: #1c1917; font-size: 13px; font-weight: 650; }
@@ -91,6 +116,8 @@
   .create-procedure__form { gap: 17px; padding: 20px 18px; }
   .create-procedure__footer { margin: auto -18px -20px; padding: 14px 18px; }
   .create-procedure__footer button { flex: 1; }
+  .create-procedure:not(.procedure-details) .create-procedure__header { padding: 20px 18px 17px; }
+  .create-procedure__fields--two { grid-template-columns: 1fr; }
   .procedure-details__body { padding: 20px 18px; }
   .procedure-details__grid { grid-template-columns: 1fr; }
   .procedure-details__footer { padding: 14px 18px; }

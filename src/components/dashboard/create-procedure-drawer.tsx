@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
+import { ClipboardPlus, X } from "lucide-react";
 import "./create-procedure-drawer.css";
 
 type Procedure = Record<string, unknown>;
@@ -81,28 +81,36 @@ export function CreateProcedureDrawer({ open, onClose, onCreated }: Props) {
     <div className="create-procedure__scrim" onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) onClose(); }}>
       <aside className="create-procedure" role="dialog" aria-modal="true" aria-labelledby="create-procedure-title">
         <header className="create-procedure__header">
-          <div><span className="create-procedure__eyebrow">PROCEDIMENTOS</span><h2 id="create-procedure-title">Adicionar concurso</h2></div>
+          <div className="create-procedure__heading">
+            <span className="create-procedure__icon"><ClipboardPlus size={19} aria-hidden="true" /></span>
+            <div><span className="create-procedure__eyebrow">NOVO PROCEDIMENTO</span><h2 id="create-procedure-title">Adicionar concurso</h2><p>Preencha os dados para iniciar o registo.</p></div>
+          </div>
           <button className="create-procedure__icon-button" type="button" onClick={onClose} aria-label="Fechar" disabled={saving}><X size={17} /></button>
         </header>
         <form className="create-procedure__form" onSubmit={submit}>
-          <p className="create-procedure__intro">Registe os dados iniciais do procedimento. Os campos assinalados são obrigatórios.</p>
-          <label>CÓDIGO DO PROCEDIMENTO <span>*</span>
-            <input ref={firstField} required maxLength={40} placeholder="Ex.: CP-2026-014" value={form.codigo_procedimento} onChange={(e) => update("codigo_procedimento", e.target.value)} />
-          </label>
-          <label>DESIGNAÇÃO DO CONCURSO <span>*</span>
-            <input required maxLength={200} placeholder="Ex.: Fornecimento de material de escritório" value={form.titulo} onChange={(e) => update("titulo", e.target.value)} />
-          </label>
-          <label>TIPO DE PROCEDIMENTO <span>*</span>
-            <select required value={form.tipo_procedimento} onChange={(e) => update("tipo_procedimento", e.target.value)}>
-              <option>Concurso Público</option><option>Concurso Restrito</option><option>Ajuste Direto</option>
-            </select>
-          </label>
-          <label>ENTIDADE ADJUDICANTE <span>*</span>
-            <input required maxLength={160} placeholder="Nome da entidade" value={form.entidade_adjudicante} onChange={(e) => update("entidade_adjudicante", e.target.value)} />
-          </label>
-          <label>DATA DE PUBLICAÇÃO
-            <input type="date" value={form.data_publicacao} onChange={(e) => update("data_publicacao", e.target.value)} />
-          </label>
+          <section className="create-procedure__section">
+            <div className="create-procedure__fields create-procedure__fields--two">
+              <label>CÓDIGO DO PROCEDIMENTO
+                <input ref={firstField} required maxLength={40} placeholder="Ex.: CP-2026-014" value={form.codigo_procedimento} onChange={(e) => update("codigo_procedimento", e.target.value)} />
+              </label>
+              <label>TIPO DE PROCEDIMENTO
+                <select required value={form.tipo_procedimento} onChange={(e) => update("tipo_procedimento", e.target.value)}>
+                  <option>Concurso Público</option><option>Concurso Restrito</option><option>Ajuste Direto</option>
+                </select>
+              </label>
+            </div>
+            <label>DESIGNAÇÃO DO CONCURSO
+              <input required maxLength={200} placeholder="Ex.: Fornecimento de material de escritório" value={form.titulo} onChange={(e) => update("titulo", e.target.value)} />
+            </label>
+          </section>
+          <section className="create-procedure__section">
+            <label>ENTIDADE ADJUDICANTE
+              <input required maxLength={160} placeholder="Nome da entidade" value={form.entidade_adjudicante} onChange={(e) => update("entidade_adjudicante", e.target.value)} />
+            </label>
+            <label>DATA DE PUBLICAÇÃO
+              <input type="date" value={form.data_publicacao} onChange={(e) => update("data_publicacao", e.target.value)} />
+            </label>
+          </section>
           {error && <p className="create-procedure__error" role="alert">{error}</p>}
           <footer className="create-procedure__footer">
             <button type="button" className="create-procedure__cancel" onClick={onClose} disabled={saving}>Cancelar</button>
