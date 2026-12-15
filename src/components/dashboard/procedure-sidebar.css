@@ -10,13 +10,13 @@
   transition: width 180ms ease, flex-basis 180ms ease;
 }
 
-.procedure-sidebar--collapsed { width: 58px; flex-basis: 58px; }
+.procedure-sidebar--collapsed { position: relative; z-index: 20; width: 0; min-width: 0; flex-basis: 0; overflow: visible; border-right: 0; }
 .procedure-sidebar__top { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 0 14px 0 0; border-bottom: 1px solid #e5e4de; }
-.procedure-sidebar--collapsed .procedure-sidebar__top { justify-content: center; padding: 0; }
+.procedure-sidebar--collapsed .procedure-sidebar__top { position: absolute; top: 12px; left: 16px; width: 40px; min-height: 40px; justify-content: center; padding: 0; border: 0; }
 .procedure-sidebar__toggle { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; margin-left: auto; border: 1px solid #e5e7eb; border-radius: 6px; background: #f8f8f8; color: #2454ea; cursor: pointer; }
 .procedure-sidebar__toggle:hover { background: #eef3ff; }
 .procedure-sidebar--collapsed .procedure-sidebar__toggle { margin-left: 0; }
-.procedure-sidebar__menu-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 4px; background: #eef1f4; }
+.procedure-sidebar__menu-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 4px; background: #eef3ff; }
 .procedure-sidebar__menu-icon img { display: block; width: 22px; height: 22px; object-fit: contain; filter: brightness(0); }
 .procedure-sidebar__toggle:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
 
@@ -37,14 +37,20 @@
 .procedure-sidebar__item--active svg { color: #2454ea; }
 .procedure-sidebar__item:focus-visible { outline: 2px solid #2454ea; outline-offset: 1px; }
 
+.procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status { padding-left: 80px; }
+
 @media (max-width: 760px) {
   .procedure-sidebar { width: 100%; flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #e5e4de; }
-  .procedure-sidebar--collapsed { width: 100%; flex-basis: auto; }
+  .procedure-sidebar--collapsed { width: 0; min-width: 0; flex-basis: 0; }
   .procedure-sidebar__top { min-height: 52px; padding: 0 12px; }
-  .procedure-sidebar--collapsed .procedure-sidebar__top { justify-content: flex-end; padding: 0 12px; }
+  .procedure-sidebar--collapsed .procedure-sidebar__top { position: absolute; top: 12px; left: 16px; width: 40px; min-height: 40px; justify-content: center; padding: 0; }
   .procedure-sidebar__heading { padding-left: 4px; }
   .procedure-sidebar__nav { flex-direction: row; gap: 6px; overflow-x: auto; padding: 7px 12px 11px; }
   .procedure-sidebar--collapsed .procedure-sidebar__nav { display: none; }
   .procedure-sidebar__item { min-height: 36px; flex: 0 0 auto; padding: 0 10px; border: 1px solid #e5e7eb; border-radius: 999px; font-size: 12px; }
   .procedure-sidebar__item--active { border-color: #c6d2ff; }
+}
+
+@media (max-width: 560px) {
+  .procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status { padding-left: 72px; }
 }

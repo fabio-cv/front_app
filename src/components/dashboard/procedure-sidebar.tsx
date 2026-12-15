@@ -1,5 +1,5 @@
 import { useState } from "react";
-import listIcon from "../icons/list.png";
+import listIcon from "../icons/menu.png";
 import "./procedure-sidebar.css";
 
 const sections = [
@@ -16,7 +16,7 @@ export function ProcedureSidebar({ selected, onSelect }: Props) {
   return (
     <aside className={`procedure-sidebar${collapsed ? " procedure-sidebar--collapsed" : ""}`} aria-label="Categorias de concursos">
       <div className="procedure-sidebar__top">
-        {!collapsed && <div className="procedure-sidebar__heading">Concursos</div>}
+        {!collapsed && <div className="procedure-sidebar__heading">Tramitação</div>}
         <button className="procedure-sidebar__toggle" type="button" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "Abrir barra lateral" : "Fechar barra lateral"} aria-expanded={!collapsed}>
           <span className="procedure-sidebar__menu-icon"><img src={listIcon} alt="" /></span>
         </button>
