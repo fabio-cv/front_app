@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowUpRight, FileText, X } from "lucide-react";
 import "./create-procedure-drawer.css";
 
 type Procedure = Record<string, unknown>;
@@ -57,7 +57,9 @@ function documentLinks(record: Procedure): DocumentLink[] {
   Object.entries(record).forEach(([key, value]) => {
     if (/anex|document|ficheiro|arquivo|file/i.test(key)) add(value);
   });
-  return links.filter((link, index) => links.findIndex((candidate) => candidate.href === link.href) === index);
+  return links.filter((link, index) => links.findIndex((candidate) =>
+    candidate.href === link.href || candidate.name.trim().toLocaleLowerCase() === link.name.trim().toLocaleLowerCase(),
+  ) === index);
 }
 
 function isDocumentField(key: string) {
@@ -112,7 +114,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose }: Props) {
     <div className="create-procedure__scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="create-procedure procedure-details" role="dialog" aria-modal="true" aria-labelledby="procedure-details-title">
         <header className="create-procedure__header">
-          <div><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO · {code}</span><h2 id="procedure-details-title">{title}</h2></div>
+          <div className="procedure-details__heading"><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO</span><span className="procedure-details__code">{code}</span><h2 id="procedure-details-title">{title}</h2></div>
           <button className="create-procedure__icon-button" type="button" onClick={onClose} aria-label="Fechar ficha"><X size={17} /></button>
         </header>
         <div className="procedure-details__body">
@@ -133,7 +135,11 @@ export function ProcedureDetailsDrawer({ procedure, onClose }: Props) {
             {documents.length > 0 ? (
               <ul>
                 {documents.map((document, index) => (
-                  <li key={`${document.href}-${index}`}><a href={document.href} target="_blank" rel="noreferrer">{document.name}</a></li>
+                  <li key={`${document.href}-${index}`}>
+                    <FileText size={18} aria-hidden="true" />
+                    <a href={document.href} target="_blank" rel="noreferrer">{document.name}</a>
+                    <a className="procedure-details__open-document" href={document.href} target="_blank" rel="noreferrer" aria-label={`Abrir ${document.name}`}><ArrowUpRight size={16} aria-hidden="true" /></a>
+                  </li>
                 ))}
               </ul>
             ) : <p>Não existem documentos associados a este concurso.</p>}
