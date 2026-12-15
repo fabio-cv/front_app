@@ -8,7 +8,7 @@ type Props = { procedure: Procedure | null; onClose: () => void; onUpdated: (pro
 
 const labels: Record<string, string> = {
   codigo_procedimento: "Código do procedimento",
-  titulo: "Designação",
+  titulo: "Título do concurso",
   tipo_procedimento: "Tipo de procedimento",
   estado_atual: "Estado atual",
   entidade_adjudicante: "Entidade adjudicante",
@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
   preco_base: "Preço base",
   prazo_execucao: "Prazo de execução",
 };
-const primaryFields = ["id", "codigo_procedimento", "titulo", "tipo_procedimento", "entidade_adjudicante", "data_publicacao", "estado_atual"];
+const primaryFields = ["codigo_procedimento", "titulo", "tipo_procedimento", "entidade_adjudicante", "data_publicacao", "estado_atual"];
 
 function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
@@ -115,7 +115,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
   const title = displayValue(record.titulo);
   const documents = documentLinks(record);
   const visibleFields = [...new Set([...primaryFields, ...Object.keys(record)])]
-    .filter((key) => !isDocumentField(key) && (primaryFields.includes(key) || Object.hasOwn(record, key)));
+    .filter((key) => key !== "id" && !isDocumentField(key) && (primaryFields.includes(key) || Object.hasOwn(record, key)));
 
   function beginEdit() {
     const editable = Object.fromEntries(Object.entries(record)
@@ -180,7 +180,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDelete
     <div className="create-procedure__scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="create-procedure procedure-details" role="dialog" aria-modal="true" aria-labelledby="procedure-details-title">
         <header className="create-procedure__header">
-          <div className="procedure-details__heading"><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO</span><h2 id="procedure-details-title">{title}</h2></div>
+          <div className="procedure-details__heading"><span className="create-procedure__eyebrow">INFORMAÇÕES GERAIS</span></div>
           <div className="procedure-details__header-actions">
             {editing ? <>
               <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
