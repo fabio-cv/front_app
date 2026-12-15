@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { ProcedureFilters } from "./procedure-filters";
 import { ProcedureTable } from "./table-concursos";
 import { CreateProcedureDrawer } from "./create-procedure-drawer";
+import { ProcedureSidebar } from "./procedure-sidebar";
 import "./status-cards.css";
 
 type ProcedureSummary = {
@@ -45,6 +46,7 @@ export function ProcedureStatusCards() {
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [status, setStatus] = useState("");
+  const [category, setCategory] = useState("");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [createdProcedure, setCreatedProcedure] = useState<Record<string, unknown> | null>(null);
 
@@ -89,7 +91,12 @@ export function ProcedureStatusCards() {
   }, []);
 
   return (
-    <main className="procedure-status-page">
+    <div className="procedure-workspace">
+      <ProcedureSidebar selected={category} onSelect={(value) => {
+        setCategory(value);
+        setStatus("");
+      }} />
+      <main className="procedure-status-page">
       <section
         className="procedure-status"
         aria-label="Indicadores de estado dos procedimentos"
@@ -118,8 +125,8 @@ export function ProcedureStatusCards() {
             </article>
           ))}
         </div>
-        <ProcedureFilters onSearchChange={setSearch} onTypeChange={setType} onStatusChange={setStatus} />
-        <ProcedureTable search={search} type={type} status={status} createdProcedure={createdProcedure} />
+        <ProcedureFilters onSearchChange={setSearch} onTypeChange={setType} onStatusChange={(value) => { setStatus(value); setCategory(""); }} />
+        <ProcedureTable search={search} type={type} status={status} category={category} createdProcedure={createdProcedure} />
         {error && (
           <p className="procedure-status__message" role="alert">
             {error}
@@ -135,7 +142,8 @@ export function ProcedureStatusCards() {
         setCreatedProcedure(procedure);
         setIsCreateOpen(false);
       }} />
-    </main>
+      </main>
+    </div>
   );
 }
 

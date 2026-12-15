@@ -3,9 +3,9 @@
   margin-top: auto;
   margin-left: calc(50% - 50vw);
   border-top: 1px solid #e5e4de;
-  background: #faf9f6;
+  background: #fafbfe;
   color: #57534e;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   text-align: left;
 }
 

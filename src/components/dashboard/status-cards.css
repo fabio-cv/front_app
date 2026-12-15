@@ -1,9 +1,12 @@
+.procedure-workspace { display: flex; min-height: 0; flex: 1 0 auto; align-items: stretch; }
+
 .procedure-status-page {
-  width: 100%;
-  flex: 1 0 auto;
+  width: 0;
+  min-width: 0;
+  flex: 1 1 auto;
   margin-left: 0;
   box-sizing: border-box;
-  background: #f7f6f3;
+  background: #fafbfe;
   text-align: left;
 }
 
@@ -34,7 +37,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 6px;
-  background: #0f6e6b;
+  background: #2454ea;
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -44,18 +47,18 @@
 }
 
 .procedure-status__new-button:hover {
-  background: #005452;
+  background: #1642d1;
 }
 
 .procedure-status__new-button:focus-visible {
-  outline: 2px solid #005452;
+  outline: 2px solid #1642d1;
   outline-offset: 2px;
 }
 
 .procedure-status__title {
   margin: 0;
   color: #292524;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   font-size: clamp(24px, 3vw, 30px);
   font-weight: 650;
   letter-spacing: -0.035em;
@@ -65,7 +68,7 @@
 .procedure-status__description {
   margin: 6px 0 0;
   color: #6b6560;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -88,7 +91,7 @@
   border-radius: 12px;
   background: #fffdfa;
   box-sizing: border-box;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
@@ -128,7 +131,7 @@
 }
 
 .procedure-status-card__count--primary {
-  color: #0f6e6b;
+  color: #2454ea;
 }
 
 .procedure-status-card__badge {
@@ -157,9 +160,9 @@
 }
 
 .procedure-status-card__badge--primary {
-  border-color: #b2dfdb;
-  background: #e6f4f2;
-  color: #0f6e6b;
+  border-color: #c6dcff;
+  background: #eaf2ff;
+  color: #2454ea;
 }
 
 .procedure-status-card__badge--dark {
@@ -171,7 +174,7 @@
 .procedure-status__message {
   margin: 16px 0 0;
   color: #57534e;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   font-size: 13px;
 }
 
@@ -182,6 +185,8 @@
 }
 
 @media (max-width: 560px) {
+  .procedure-workspace { flex-direction: column; }
+  .procedure-status-page { width: 100%; }
   .procedure-status {
     padding: 20px 16px;
   }

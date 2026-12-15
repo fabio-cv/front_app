@@ -4,7 +4,7 @@ import { ProcedureDetailsDrawer } from "./procedure-details-drawer";
 import "./table-concursos.css";
 
 type Procedure = Record<string, unknown>;
-type ProcedureTableProps = { search: string; type: string; status: string; createdProcedure?: Procedure | null };
+type ProcedureTableProps = { search: string; type: string; status: string; category?: string; createdProcedure?: Procedure | null };
 const PAGE_SIZE = 7;
 const API_PAGE_LIMIT = 500;
 
@@ -37,6 +37,18 @@ function typeMatches(value: string, filter: string) {
       ? normalized.includes("restrit")
       : normalized.includes("ajuste") || normalized.includes("direto");
 }
+
+function categoryMatches(value: string, category: string) {
+  if (!category) return true;
+  const normalized = normalize(value);
+  const closed = /paus|suspens|cancel|anulad|revogad|desert|conclu|adjudic|encerrad|finaliz/;
+  if (category === "paused") return /paus|suspens/.test(normalized);
+  if (category === "cancelled") return /cancel|anulad|revogad|desert/.test(normalized);
+  if (category === "completed") return /conclu|adjudic|encerrad|finaliz/.test(normalized);
+  if (category === "open") return !closed.test(normalized);
+  return true;
+}
+
 
 function typeStyle(value: string) {
   const normalized = normalize(value);
@@ -84,7 +96,7 @@ function getRows(data: unknown): Procedure[] {
   return [];
 }
 
-export function ProcedureTable({ search, type, status, createdProcedure }: ProcedureTableProps) {
+export function ProcedureTable({ search, type, status, category = "", createdProcedure }: ProcedureTableProps) {
   const [procedures, setProcedures] = useState<Procedure[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -154,6 +166,7 @@ export function ProcedureTable({ search, type, status, createdProcedure }: Proce
           return (
             normalize(`${title} ${code}`).includes(normalize(search.trim())) &&
             typeMatches(procedureType(item), type) &&
+            categoryMatches(itemStatus, category) &&
             (!status ||
               normalize(itemStatus).includes(
                 normalize(
@@ -174,12 +187,12 @@ export function ProcedureTable({ search, type, status, createdProcedure }: Proce
             (Number.isNaN(dateA) ? 0 : dateA)
           );
         }),
-    [procedures, search, type, status],
+    [procedures, search, type, status, category],
   );
   const pageCount = Math.ceil(filtered.length / PAGE_SIZE);
   const visible = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
-  useEffect(() => setPage(0), [search, type, status]);
+  useEffect(() => setPage(0), [search, type, status, category]);
 
   return (
     <section className="procedure-table" aria-label="Lista de concursos">
@@ -189,7 +202,7 @@ export function ProcedureTable({ search, type, status, createdProcedure }: Proce
             <tr>
               <th scope="col">Código</th>
               <th scope="col">Título</th>
-              <th scope="col">Tipo</th>
+              <th scope="col">Tipo Procedimento</th>
               <th scope="col">Publicação</th>
               <th scope="col">Estado</th>
               <th className="procedure-table__actions-heading" scope="col">
@@ -290,7 +303,22 @@ export function ProcedureTable({ search, type, status, createdProcedure }: Proce
           </button>
         </nav>
       </footer>
-      <ProcedureDetailsDrawer procedure={selectedProcedure} onClose={() => setSelectedProcedure(null)} />
+      <ProcedureDetailsDrawer
+        procedure={selectedProcedure}
+        onClose={() => setSelectedProcedure(null)}
+        onUpdated={(updated) => {
+          const originalCode = field(selectedProcedure ?? {}, "codigo_procedimento", "id");
+          setProcedures((current) => current.map((item) =>
+            field(item, "codigo_procedimento", "id") === originalCode ? updated : item,
+          ));
+          setSelectedProcedure(updated);
+        }}
+        onDeleted={(deleted) => {
+          const code = field(deleted, "codigo_procedimento", "id");
+          setProcedures((current) => current.filter((item) => field(item, "codigo_procedimento", "id") !== code));
+          setSelectedProcedure(null);
+        }}
+      />
     </section>
   );
 }

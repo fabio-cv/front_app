@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, FileText, X } from "lucide-react";
+import { ArrowUpRight, FileText, Pencil, Save, X } from "lucide-react";
+import deleteIcon from "../icons/delete.png";
 import "./create-procedure-drawer.css";
 
 type Procedure = Record<string, unknown>;
-type Props = { procedure: Procedure | null; onClose: () => void };
+type Props = { procedure: Procedure | null; onClose: () => void; onUpdated: (procedure: Procedure) => void; onDeleted: (procedure: Procedure) => void };
 
 const labels: Record<string, string> = {
   codigo_procedimento: "Código do procedimento",
@@ -66,15 +67,19 @@ function isDocumentField(key: string) {
   return /anex|document|ficheiro|arquivo|file/i.test(key);
 }
 
-export function ProcedureDetailsDrawer({ procedure, onClose }: Props) {
+export function ProcedureDetailsDrawer({ procedure, onClose, onUpdated, onDeleted }: Props) {
   const [details, setDetails] = useState<Procedure | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [editValues, setEditValues] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!procedure) return;
     setDetails(procedure);
     setError("");
+    setEditing(false);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
@@ -102,7 +107,7 @@ export function ProcedureDetailsDrawer({ procedure, onClose }: Props) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [procedure, onClose]);
+  }, [procedure]);
 
   if (!procedure) return null;
   const record = details ?? procedure;
@@ -110,22 +115,90 @@ export function ProcedureDetailsDrawer({ procedure, onClose }: Props) {
   const title = displayValue(record.titulo);
   const documents = documentLinks(record);
 
+  function beginEdit() {
+    const editable = Object.fromEntries(Object.entries(record)
+      .filter(([, value]) => value === null || ["string", "number", "boolean"].includes(typeof value))
+      .map(([key, value]) => [key, value == null ? "" : String(value)]));
+    setEditValues(editable);
+    setError("");
+    setEditing(true);
+  }
+
+  async function saveChanges() {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const identifier = record.codigo_procedimento ?? record.id;
+    if (!apiUrl || identifier === undefined || identifier === null) {
+      setError("Não foi possível identificar o concurso para guardar as alterações.");
+      return;
+    }
+    setSaving(true);
+    setError("");
+    try {
+      const updated: Procedure = { ...record, ...editValues };
+      const response = await fetch(`${apiUrl}/concursos/${encodeURIComponent(String(identifier))}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(updated),
+      });
+      if (!response.ok) throw new Error((await response.text()) || `A API respondeu com o estado ${response.status}.`);
+      const data: unknown = response.status === 204 ? null : await response.json().catch(() => null);
+      const saved = typeof data === "object" && data !== null && !Array.isArray(data) ? data as Procedure : updated;
+      setDetails(saved);
+      setEditing(false);
+      onUpdated(saved);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Não foi possível guardar as alterações.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function deleteProcedure() {
+    const identifier = record.codigo_procedimento ?? record.id;
+    const apiUrl = import.meta.env.VITE_API_URL;
+    if (!apiUrl || identifier === undefined || identifier === null) {
+      setError("Não foi possível identificar o concurso para eliminar.");
+      return;
+    }
+    if (!window.confirm(`Confirma a eliminação do concurso “${title}”? Esta ação não pode ser desfeita.`)) return;
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch(`${apiUrl}/concursos/${encodeURIComponent(String(identifier))}`, { method: "DELETE" });
+      if (!response.ok) throw new Error((await response.text()) || `A API respondeu com o estado ${response.status}.`);
+      onDeleted(record);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Não foi possível eliminar o concurso.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="create-procedure__scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="create-procedure procedure-details" role="dialog" aria-modal="true" aria-labelledby="procedure-details-title">
         <header className="create-procedure__header">
           <div className="procedure-details__heading"><span className="create-procedure__eyebrow">FICHA DO PROCEDIMENTO</span><span className="procedure-details__code">{code}</span><h2 id="procedure-details-title">{title}</h2></div>
-          <button className="create-procedure__icon-button" type="button" onClick={onClose} aria-label="Fechar ficha"><X size={17} /></button>
+          <div className="procedure-details__header-actions">
+            {editing ? <>
+              <button className="procedure-details__edit-button" type="button" onClick={() => { setEditing(false); setError(""); }} disabled={saving}>Cancelar</button>
+              <button className="procedure-details__edit-button procedure-details__edit-button--primary" type="button" onClick={() => void saveChanges()} disabled={saving}><Save size={14} />{saving ? "A guardar…" : "Guardar"}</button>
+            </> : <>
+              <button className="procedure-details__edit-button" type="button" onClick={beginEdit} disabled={saving}><Pencil size={14} />Editar</button>
+              <button className="procedure-details__edit-button procedure-details__edit-button--danger" type="button" onClick={() => void deleteProcedure()} disabled={saving}><img src={deleteIcon} alt="" />Eliminar</button>
+            </>}
+            <button className="create-procedure__icon-button" type="button" onClick={onClose} aria-label="Fechar ficha" disabled={saving}><X size={17} /></button>
+          </div>
         </header>
         <div className="procedure-details__body">
           {loading && <p className="procedure-details__notice" role="status">A carregar informação completa…</p>}
-          {error && <p className="procedure-details__notice" role="status">{error} A mostrar os dados disponíveis.</p>}
+          {error && <p className="procedure-details__notice" role="alert">{error}</p>}
           <section className="procedure-details__section" aria-label="Informações do concurso">
             <h3>Dados do procedimento</h3>
             <dl className="procedure-details__grid">
               {Object.entries(record).filter(([key]) => !isDocumentField(key)).map(([key, value]) => (
                 <div className="procedure-details__item" key={key}>
-                  <dt>{displayLabel(key)}</dt><dd>{displayValue(value)}</dd>
+                  <dt>{displayLabel(key)}</dt><dd>{editing && Object.hasOwn(editValues, key) ? <input className="procedure-details__edit-input" aria-label={displayLabel(key)} value={editValues[key]} onChange={(event) => setEditValues((current) => ({ ...current, [key]: event.target.value }))} /> : displayValue(value)}</dd>
                 </div>
               ))}
             </dl>

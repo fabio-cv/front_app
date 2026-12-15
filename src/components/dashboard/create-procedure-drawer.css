@@ -16,7 +16,7 @@
   border-left: 1px solid #dcdad5;
   background: #fff;
   color: #1c1917;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
 }
 
 .create-procedure__header {
@@ -28,37 +28,37 @@
   border-bottom: 1px solid #e5e4de;
 }
 
-.create-procedure__eyebrow { color: #0f6e6b; font-size: 10px; font-weight: 650; letter-spacing: .09em; }
+.create-procedure__eyebrow { color: #2454ea; font-size: 10px; font-weight: 650; letter-spacing: .09em; }
 .create-procedure__header h2 { margin: 5px 0 0; color: #1c1917; font-size: 21px; font-weight: 600; }
 .create-procedure__icon-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #e5e4de; border-radius: 4px; background: #fff; color: #57534e; cursor: pointer; }
 .create-procedure__icon-button:hover, .create-procedure__cancel:hover { background: #f7f6f3; }
 .create-procedure__form { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 20px; overflow: auto; padding: 24px 28px; }
 .create-procedure__intro { margin: 0 0 2px; color: #6b6560; font-size: 13px; line-height: 1.55; }
 .create-procedure__form label { display: flex; flex-direction: column; gap: 7px; color: #57534e; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
-.create-procedure__form label span { display: inline; color: #0f6e6b; }
-.create-procedure__form input, .create-procedure__form select { width: 100%; height: 40px; box-sizing: border-box; padding: 0 11px; border: 1px solid #dcdad5; border-radius: 4px; background: #fff; color: #292524; font: 400 13px "Geist Variable", Arial, sans-serif; letter-spacing: normal; }
+.create-procedure__form label span { display: inline; color: #2454ea; }
+.create-procedure__form input, .create-procedure__form select { width: 100%; height: 40px; box-sizing: border-box; padding: 0 11px; border: 1px solid #dcdad5; border-radius: 4px; background: #fff; color: #292524; font: 400 13px Inter, "Inter Fallback", Arial, sans-serif; letter-spacing: normal; }
 .create-procedure__form input::placeholder { color: #a8a29e; }
-.create-procedure__form input:focus, .create-procedure__form select:focus { border-color: #0f6e6b; outline: 2px solid #0f6e6b; outline-offset: 1px; }
+.create-procedure__form input:focus, .create-procedure__form select:focus { border-color: #2454ea; outline: 2px solid #2454ea; outline-offset: 1px; }
 .create-procedure__error { margin: 0; padding: 10px 12px; border: 1px solid #fecaca; border-radius: 4px; background: #fef2f2; color: #b91c1c; font-size: 12px; overflow-wrap: anywhere; }
 .create-procedure__footer { display: flex; justify-content: flex-end; gap: 10px; margin: auto -28px -24px; padding: 16px 28px; border-top: 1px solid #e5e4de; background: #fff; }
-.create-procedure__cancel, .create-procedure__submit { min-height: 38px; padding: 0 15px; border: 1px solid #dcdad5; border-radius: 4px; font: 500 12px "Geist Variable", Arial, sans-serif; cursor: pointer; }
+.create-procedure__cancel, .create-procedure__submit { min-height: 38px; padding: 0 15px; border: 1px solid #dcdad5; border-radius: 4px; font: 500 12px Inter, "Inter Fallback", Arial, sans-serif; cursor: pointer; }
 .create-procedure__cancel { background: #fff; color: #292524; }
-.create-procedure__submit { border-color: #0f6e6b; background: #0f6e6b; color: #fff; }
-.create-procedure__submit:hover { background: #005452; }
+.create-procedure__submit { border-color: #2454ea; background: #2454ea; color: #fff; }
+.create-procedure__submit:hover { background: #1642d1; }
 .create-procedure__cancel:disabled, .create-procedure__submit:disabled { cursor: wait; opacity: .65; }
-.create-procedure__cancel:focus-visible, .create-procedure__submit:focus-visible, .create-procedure__icon-button:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
+.create-procedure__cancel:focus-visible, .create-procedure__submit:focus-visible, .create-procedure__icon-button:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
 .create-procedure:not(.procedure-details) { width: min(100%, 520px); }
 .create-procedure:not(.procedure-details) .create-procedure__header { padding: 25px 28px 22px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
 .create-procedure__heading { display: flex; align-items: center; gap: 13px; }
-.create-procedure__icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #d8e9e7; border-radius: 10px; background: #f1f8f7; color: #0f6e6b; }
+.create-procedure__icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #c6d2ff; border-radius: 10px; background: #eef1ff; color: #2454ea; }
 .create-procedure__heading h2 { margin-top: 3px; font-size: 22px; letter-spacing: -.035em; }
 .create-procedure__heading p { margin: 5px 0 0; color: #78716c; font-size: 12px; }
 .create-procedure:not(.procedure-details) .create-procedure__form { gap: 22px; padding-top: 19px; background: #fbfbfa; }
 .create-procedure__intro { margin: 0; padding: 10px 12px; border: 1px solid #e5e4de; border-radius: 6px; background: #fff; font-size: 11px; }
-.create-procedure__intro span { color: #0f6e6b; font-weight: 700; }
+.create-procedure__intro span { color: #2454ea; font-weight: 700; }
 .create-procedure__section { display: flex; flex-direction: column; gap: 16px; }
 .create-procedure__section-heading { display: flex; align-items: center; gap: 11px; padding-bottom: 12px; border-bottom: 1px solid #e9e8e3; }
-.create-procedure__section-heading > span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px; background: #eaf4f3; color: #0f6e6b; font: 650 10px ui-monospace, monospace; }
+.create-procedure__section-heading > span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px; background: #eef1ff; color: #2454ea; font: 650 10px ui-monospace, monospace; }
 .create-procedure__section-heading h3 { margin: 0; color: #292524; font-size: 13px; font-weight: 650; }
 .create-procedure__section-heading p { margin: 2px 0 0; color: #8a847d; font-size: 11px; }
 .create-procedure__fields { display: grid; gap: 14px; }
@@ -86,12 +86,24 @@
 .procedure-details__documents li { min-width: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 .procedure-details__documents a { color: #1683f8; text-decoration: none; }
 .procedure-details__documents a:hover { text-decoration: underline; }
-.procedure-details__documents a:focus-visible { outline: 2px solid #0f6e6b; outline-offset: 2px; }
+.procedure-details__documents a:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
 .procedure-details__documents p { margin: 0; color: #78716c; font-size: 13px; }
 .procedure-details .create-procedure__header { align-items: flex-start; padding: 28px; background: linear-gradient(180deg, #fff 0%, #fbfcfc 100%); }
+.procedure-details__header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.procedure-details__edit-button { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 1px solid #dcdad5; border-radius: 5px; background: #fff; color: #374151; font: 550 11px Inter, "Inter Fallback", Arial, sans-serif; white-space: nowrap; cursor: pointer; }
+.procedure-details__edit-button:hover { background: #f7f8fa; }
+.procedure-details__edit-button--primary { border-color: #2454ea; background: #2454ea; color: #fff; }
+.procedure-details__edit-button--primary:hover { background: #1642d1; }
+.procedure-details__edit-button--danger { border-color: #f1d0d0; color: #b42318; }
+.procedure-details__edit-button--danger:hover { background: #fff5f4; }
+.procedure-details__edit-button--danger img { width: 16px; height: 16px; object-fit: contain; }
+.procedure-details__edit-button:disabled { opacity: .6; cursor: wait; }
+.procedure-details__edit-button:focus-visible { outline: 2px solid #2454ea; outline-offset: 2px; }
+.procedure-details__edit-input { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 8px; border: 1px solid #c6d2ff; border-radius: 5px; color: #172033; font: inherit; }
+.procedure-details__edit-input:focus { border-color: #2454ea; outline: 2px solid #2454ea; outline-offset: 1px; }
 .procedure-details__heading { display: grid; grid-template-columns: max-content max-content; align-items: center; gap: 7px 10px; }
 .procedure-details__heading .create-procedure__eyebrow { grid-column: 1; }
-.procedure-details__code { padding: 3px 8px; border: 1px solid #d8e9e7; border-radius: 999px; background: #f1f8f7; color: #0f6e6b; font: 600 10px ui-monospace, monospace; }
+.procedure-details__code { padding: 3px 8px; border: 1px solid #c6d2ff; border-radius: 999px; background: #eef1ff; color: #2454ea; font: 600 10px ui-monospace, monospace; }
 .procedure-details__heading h2 { grid-column: 1 / -1; max-width: 360px; margin-top: 5px; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
 .procedure-details__body { padding-top: 24px; background: #fbfbfa; }
 .procedure-details__section h3 { margin-bottom: 12px; font-size: 14px; }
@@ -102,12 +114,12 @@
 .procedure-details__documents { margin-top: 24px; padding-top: 22px; border-top: 0; }
 .procedure-details__documents h3 { margin-bottom: 13px; font-size: 17px; }
 .procedure-details__documents ul { gap: 8px; }
-.procedure-details__documents li { display: flex; min-height: 48px; align-items: center; gap: 11px; padding: 0 12px; border: 1px solid #e9e8e3; border-radius: 7px; background: #fff; color: #0f6e6b; }
-.procedure-details__documents li > svg { flex: 0 0 auto; color: #0f6e6b; }
+.procedure-details__documents li { display: flex; min-height: 48px; align-items: center; gap: 11px; padding: 0 12px; border: 1px solid #e9e8e3; border-radius: 7px; background: #fff; color: #2454ea; }
+.procedure-details__documents li > svg { flex: 0 0 auto; color: #2454ea; }
 .procedure-details__documents li > a:first-of-type { min-width: 0; flex: 1; color: #292524; font-size: 12px; font-weight: 520; text-decoration: none; }
-.procedure-details__documents li > a:first-of-type:hover { color: #0f6e6b; }
+.procedure-details__documents li > a:first-of-type:hover { color: #1642d1; }
 .procedure-details__documents .procedure-details__open-document { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid #e5e4de; border-radius: 5px; color: #57534e; }
-.procedure-details__documents .procedure-details__open-document:hover { border-color: #b2dfdb; background: #f1f8f7; color: #0f6e6b; }
+.procedure-details__documents .procedure-details__open-document:hover { border-color: #c6d2ff; background: #eef1ff; color: #2454ea; }
 .procedure-details__footer { padding-top: 12px; padding-bottom: 12px; background: #fff; }
 
 @media (max-width: 520px) {
@@ -122,4 +134,6 @@
   .procedure-details__grid { grid-template-columns: 1fr; }
   .procedure-details__footer { padding: 14px 18px; }
   .procedure-details .create-procedure__header { padding: 20px 18px 17px; }
+  .procedure-details .create-procedure__header { flex-wrap: wrap; }
+  .procedure-details__header-actions { margin-left: auto; }
 }

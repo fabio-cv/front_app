@@ -5,9 +5,9 @@
   width: 100vw;
   margin-left: calc(50% - 50vw);
   border-bottom: 1px solid #e5e4de;
-  background: #fffdfa;
+  background: #fafbfe;
   color: #1c1917;
-  font-family: "Geist Variable", Arial, sans-serif;
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   text-align: left;
 }
 
@@ -29,7 +29,8 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
-  color: inherit;
+  color: #111827;
+  font-family: "Source Sans Pro", Arial, sans-serif;
   text-decoration: none;
 }
 
@@ -39,7 +40,7 @@
   height: 32px;
   place-items: center;
   border-radius: 4px;
-  background: #005452;
+  background: #1642d1;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -54,6 +55,8 @@
 }
 
 .app-navbar__brand-name {
+  color: #111827;
+  font-family: "Source Sans Pro", Arial, sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -61,7 +64,8 @@
 }
 
 .app-navbar__brand-subtitle {
-  color: #57534e;
+  color: #111827;
+  font-family: "Source Sans Pro", Arial, sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -96,18 +100,18 @@
 
 .app-navbar__link:hover,
 .app-navbar__link:focus-visible {
-  color: #0f6e6b;
+  color: #2454ea;
 }
 
 .app-navbar__link:focus-visible,
 .app-navbar__profile:focus-visible,
 .app-navbar__brand:focus-visible {
-  outline: 2px solid #0f6e6b;
+  outline: 2px solid #2454ea;
   outline-offset: 2px;
 }
 
 .app-navbar__link--active {
-  border-bottom-color: #0f6e6b;
+  border-bottom-color: #2454ea;
   color: #292524;
   font-weight: 600;
 }
@@ -137,7 +141,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #0f6e6b;
+  background: #2454ea;
 }
 
 .app-navbar__divider {
@@ -155,13 +159,13 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #005452;
+  background: #1642d1;
   color: #fff;
   cursor: pointer;
 }
 
 .app-navbar__profile:hover {
-  background: #0f6e6b;
+  background: #2454ea;
 }
 
 @media (max-width: 900px) {
