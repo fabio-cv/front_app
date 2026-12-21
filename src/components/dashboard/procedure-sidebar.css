@@ -37,20 +37,24 @@
 .procedure-sidebar__item--active svg { color: #2454ea; }
 .procedure-sidebar__item:focus-visible { outline: 2px solid #2454ea; outline-offset: 1px; }
 
-.procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status { padding-left: 80px; }
+@media (min-width: 761px) {
+  .procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status__header { padding-left: 56px; }
+  .procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-sidebar--collapsed .procedure-sidebar__top { left: 16px; }
+}
 
 @media (max-width: 760px) {
-  .procedure-sidebar { width: 100%; flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #e5e4de; }
-  .procedure-sidebar--collapsed { width: 0; min-width: 0; flex-basis: 0; }
-  .procedure-sidebar__top { min-height: 52px; padding: 0 12px; }
-  .procedure-sidebar--collapsed .procedure-sidebar__top { position: absolute; top: 12px; left: 16px; width: 40px; min-height: 40px; justify-content: center; padding: 0; }
-  .procedure-sidebar__heading { padding-left: 4px; }
-  .procedure-sidebar__nav { flex-direction: row; gap: 6px; overflow-x: auto; padding: 7px 12px 11px; }
-  .procedure-sidebar--collapsed .procedure-sidebar__nav { display: none; }
-  .procedure-sidebar__item { min-height: 36px; flex: 0 0 auto; padding: 0 10px; border: 1px solid #e5e7eb; border-radius: 999px; font-size: 12px; }
-  .procedure-sidebar__item--active { border-color: #c6d2ff; }
+  .procedure-sidebar { position: relative; z-index: 20; width: 100%; min-width: 100%; height: 40px; flex: 0 0 40px; overflow: visible; border: 0; background: transparent; }
+  .procedure-sidebar__top { position: absolute; top: 0; left: 16px; width: 40px; min-height: 40px; justify-content: center; padding: 0; border: 0; }
+  .procedure-sidebar__heading { display: none; }
+  .procedure-sidebar__nav { display: none; }
+  .procedure-sidebar:not(.procedure-sidebar--collapsed) { position: relative; width: 100%; height: auto; min-width: 100%; flex: 0 0 auto; overflow: visible; border: 1px solid #e5e4de; background: #fff; }
+  .procedure-sidebar:not(.procedure-sidebar--collapsed) .procedure-sidebar__top { position: static; width: auto; padding: 0 12px; }
+  .procedure-sidebar:not(.procedure-sidebar--collapsed) .procedure-sidebar__heading { display: block; }
+  .procedure-sidebar:not(.procedure-sidebar--collapsed) .procedure-sidebar__nav { display: flex; flex-direction: column; overflow: visible; padding: 10px; }
+  .procedure-sidebar--collapsed { width: 100%; min-width: 100%; height: 40px; flex-basis: 40px; }
+  .procedure-sidebar__item { min-height: 40px; }
 }
 
 @media (max-width: 560px) {
-  .procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status { padding-left: 72px; }
+  .procedure-workspace:has(.procedure-sidebar--collapsed) .procedure-status { padding-left: 16px; }
 }

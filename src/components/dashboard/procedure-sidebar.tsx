@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import listIcon from "../icons/menu.png";
 import "./procedure-sidebar.css";
 
@@ -12,7 +12,13 @@ const sections = [
 type Props = { selected: string; onSelect: (section: string) => void };
 
 export function ProcedureSidebar({ selected, onSelect }: Props) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches);
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const syncCollapsed = (event: MediaQueryListEvent) => setCollapsed(event.matches);
+    mobile.addEventListener("change", syncCollapsed);
+    return () => mobile.removeEventListener("change", syncCollapsed);
+  }, []);
   return (
     <aside className={`procedure-sidebar${collapsed ? " procedure-sidebar--collapsed" : ""}`} aria-label="Categorias de concursos">
       <div className="procedure-sidebar__top">
